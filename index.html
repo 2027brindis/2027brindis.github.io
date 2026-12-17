@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Brindis · Año Nuevo 2027</title>
+  <meta name="description" content="Armá tu buzón de brindis, compartí el link y leé todos los deseos juntos a la medianoche del 1° de enero." />
+  <meta name="theme-color" content="#140f2b" />
+  <meta property="og:title" content="Brindis · Año Nuevo 2027" />
+  <meta property="og:description" content="Dejá tu deseo para el año que viene. Se leen todos juntos a la medianoche del 1° de enero." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥂</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <div class="burbujas" aria-hidden="true"></div>
+
+  <main class="pagina">
+    <header class="cabecera">
+      <div class="cartel" aria-label="2027"><span>2027</span></div>
+      <p class="de" id="de">Año Nuevo</p>
+      <h1 class="titulo"><a href="./" id="link-inicio">Brindis</a></h1>
+      <p class="bajada" id="bajada">Armá tu buzón, compartí el link y que te dejen sus deseos para el año que viene. Nadie los lee hasta la medianoche del 1° de enero, y ahí se abren todos juntos.</p>
+    </header>
+
+    <!-- Aviso de configuración (solo aparece si falta completar config.js) -->
+    <section class="aviso" id="aviso-config" hidden>
+      <h2>Falta un pasito</h2>
+      <p>Completá <code>config.js</code> con la dirección y la clave pública de tu proyecto de Supabase. Mientras tanto podés ver cómo queda en modo prueba: <a href="?demo=cerrado">buzón cerrado</a> o <a href="?demo=abierto">buzón abierto</a>.</p>
+    </section>
+
+    <!-- INICIO: crear un buzón -->
+    <section class="inicio" id="vista-inicio" hidden>
+      <form class="tarjeta" id="form-crear" novalidate>
+        <h2>Armá tu buzón de brindis</h2>
+        <label for="titular">¿A nombre de quién?</label>
+        <input id="titular" type="text" maxlength="60" autocomplete="given-name" required placeholder="Ej.: Ile, La familia Pérez, Las chicas del club" />
+        <p class="error" id="error-crear" role="alert"></p>
+        <button class="boton principal" type="submit" id="crear">Crear mi buzón</button>
+      </form>
+
+      <div class="tarjeta" id="creado" hidden>
+        <h2>¡Listo tu buzón!</h2>
+        <p class="ayuda">Este es tu link. Compartilo por WhatsApp o donde quieras. Guardalo bien: es la única forma de volver a tu buzón.</p>
+        <p class="link-caja" id="link-nuevo"></p>
+        <div class="acciones">
+          <button class="boton principal" type="button" id="compartir-nuevo">Compartir el link</button>
+          <a class="boton secundario" id="ir-nuevo" href="#">Ir a mi buzón</a>
+        </div>
+      </div>
+
+      <div class="mis-buzones" id="mis-buzones" hidden>
+        <h3>Tus buzones en este celular</h3>
+        <ul id="lista-mis-buzones"></ul>
+      </div>
+    </section>
+
+    <!-- BUZÓN no encontrado -->
+    <section class="aviso" id="vista-no-existe" hidden>
+      <h2>No encontramos este buzón</h2>
+      <p>Revisá que el link esté completo. También podés <a href="./">armar tu propio buzón</a>.</p>
+    </section>
+
+    <!-- BUZÓN antes de la medianoche -->
+    <section class="cerrado" id="vista-cerrado" hidden>
+      <div class="reloj" role="timer" aria-live="off">
+        <div><span id="r-dias">--</span><small>días</small></div>
+        <div><span id="r-horas">--</span><small>horas</small></div>
+        <div><span id="r-min">--</span><small>min</small></div>
+        <div><span id="r-seg">--</span><small>seg</small></div>
+      </div>
+
+      <div class="contador">
+        <p class="numero" id="numero">–</p>
+        <p class="numero-texto" id="numero-texto">brindis esperando la medianoche</p>
+      </div>
+
+      <p class="mio" id="mio" hidden></p>
+    </section>
+
+    <!-- La mesa: se llena de copas, una por brindis -->
+    <section class="mesa-caja" id="mesa-caja" hidden>
+      <div class="mesa" id="mesa"></div>
+      <div class="mantel" aria-hidden="true"></div>
+      <p class="mesa-ayuda" id="mesa-ayuda"></p>
+    </section>
+
+    <!-- BUZÓN después de la medianoche -->
+    <section class="abierto" id="vista-abierto" hidden>
+      <p class="feliz">¡Feliz 2027!</p>
+      <p class="numero-texto" id="abierto-texto"></p>
+      <ol class="lista" id="lista"></ol>
+    </section>
+
+    <div class="acciones" id="acciones-buzon" hidden>
+      <button class="boton principal" id="abrir-form" type="button">Dejar mi brindis</button>
+      <button class="boton secundario" id="compartir" type="button">Compartir este buzón</button>
+      <a class="link-suave" href="./">Armar mi propio buzón</a>
+    </div>
+
+    <p class="estado" id="estado" role="status" aria-live="polite"></p>
+
+    <!-- Colaboración (opcional, se completa en config.js) -->
+    <section class="colabora" id="colabora" hidden>
+      <p id="colabora-texto"></p>
+      <p class="alias" id="colabora-alias-linea" hidden>Alias: <strong id="colabora-alias"></strong></p>
+      <div class="colabora-botones">
+        <button class="boton secundario chico" type="button" id="copiar-alias" hidden>Copiar alias</button>
+        <a class="boton secundario chico" id="colabora-link" target="_blank" rel="noopener" hidden>Colaborar</a>
+      </div>
+    </section>
+
+    <footer class="pie">
+      <p>Brindis · para despedir el 2026 con los tuyos.</p>
+    </footer>
+  </main>
+
+  <!-- Formulario para dejar un brindis -->
+  <dialog class="ventana" id="ventana">
+    <form id="form" novalidate>
+      <h2>Tu brindis</h2>
+      <p class="ayuda" id="ayuda-form">Armá tu copa y escribí tu deseo. Queda cerrado hasta las 00:00 del 1° de enero.</p>
+
+      <div class="taller">
+        <div class="vista-previa" id="vista-previa" aria-hidden="true"></div>
+        <div class="opciones">
+          <p class="rotulo">Copa</p>
+          <div class="botonera" id="op-tipo" role="radiogroup" aria-label="Tipo de copa"></div>
+          <p class="rotulo">Bebida</p>
+          <div class="botonera colores" id="op-bebida" role="radiogroup" aria-label="Bebida"></div>
+          <p class="rotulo">Adorno</p>
+          <div class="botonera" id="op-adorno" role="radiogroup" aria-label="Adorno"></div>
+        </div>
+      </div>
+
+      <label for="nombre">Tu nombre</label>
+      <input id="nombre" name="nombre" type="text" maxlength="60" autocomplete="given-name" required placeholder="Ej.: Tía Marta" />
+
+      <label for="mensaje">Tu deseo para el 2027</label>
+      <textarea id="mensaje" name="mensaje" maxlength="500" rows="4" required placeholder="Que este año…"></textarea>
+      <p class="cuenta"><span id="quedan">500</span> caracteres</p>
+
+      <label for="link">Un link (opcional)</label>
+      <input id="link" name="link" type="url" maxlength="300" inputmode="url" placeholder="https://… una canción, un video, lo que quieras" />
+
+      <label for="foto">Una foto (opcional)</label>
+      <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" />
+      <div class="foto-previa" id="foto-previa" hidden>
+        <img id="foto-img" alt="Vista previa de tu foto" />
+        <button class="boton secundario chico" type="button" id="foto-quitar">Quitar foto</button>
+      </div>
+
+      <p class="error" id="error-form" role="alert"></p>
+
+      <div class="botones-form">
+        <button class="boton secundario" type="button" id="cancelar">Cancelar</button>
+        <button class="boton principal" type="submit" id="enviar">Brindar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Ventana para leer un brindis (o avisar que todavía está cerrado) -->
+  <dialog class="ventana" id="ventana-leer">
+    <div class="leer">
+      <div class="leer-copa" id="leer-copa" aria-hidden="true"></div>
+      <div id="leer-contenido"></div>
+      <button class="boton secundario" type="button" id="cerrar-leer">Cerrar</button>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
