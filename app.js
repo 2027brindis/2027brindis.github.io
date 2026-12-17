@@ -684,7 +684,7 @@
         $("error-form").textContent = "No se pudo guardar. Revisá la conexión y probá de nuevo.";
       } finally {
         boton.disabled = false;
-        boton.textContent = "Brindar";
+        boton.textContent = "Confirmar mi brindis";
       }
     });
 
@@ -734,13 +734,13 @@
   (function burbujas() {
     const caja = document.querySelector(".burbujas");
     if (!caja || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 16; i++) {
       const b = document.createElement("span");
       b.className = "burbuja";
-      const t = 4 + Math.random() * 10;
+      const t = 6 + Math.random() * 22;
       b.style.width = b.style.height = t + "px";
       b.style.left = Math.random() * 100 + "%";
-      b.style.animationDuration = 9 + Math.random() * 12 + "s";
+      b.style.animationDuration = 14 + Math.random() * 16 + "s";
       b.style.animationDelay = -Math.random() * 20 + "s";
       b.style.setProperty("--deriva", (Math.random() * 60 - 30).toFixed(0) + "px");
       caja.appendChild(b);
@@ -751,6 +751,21 @@
   //  Arranque
   // ---------------------------------------------------------------
   mostrarColaboracion();
+
+  // Barra de arriba: "Cómo funciona" y "Compartir"
+  (function barra() {
+    const como = $("ventana-como");
+    $("como-funciona").addEventListener("click", () => abrirVentana(como));
+    $("cerrar-como").addEventListener("click", () => cerrarVentana(como));
+    como.addEventListener("click", (ev) => { if (ev.target === como) cerrarVentana(como); });
+    $("compartir-barra").addEventListener("click", () => {
+      if (SLUG && !DEMO) {
+        compartir(linkDeBuzon(SLUG), "Dejame tu brindis para el 2027. Se abren todos juntos a la medianoche.");
+      } else {
+        compartir(location.origin + location.pathname, "Armá tu mesa de brindis para despedir el 2026 y que tus amigos te dejen sus deseos.");
+      }
+    });
+  })();
 
   if (!DEMO && !CONFIGURADO) {
     $("aviso-config").hidden = false;
