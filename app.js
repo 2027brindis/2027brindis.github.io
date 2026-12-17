@@ -358,7 +358,7 @@
     $("form-crear").addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const titular = $("titular").value.trim();
-      if (!titular) { $("error-crear").textContent = "Escribí un nombre para tu buzón."; $("titular").focus(); return; }
+      if (!titular) { $("error-crear").textContent = "Escribí un nombre para tu mesa de brindis."; $("titular").focus(); return; }
       const boton = $("crear");
       boton.disabled = true;
       boton.textContent = "Creando…";
@@ -377,10 +377,10 @@
         $("compartir-nuevo").onclick = () => compartir(link, "Dejame tu brindis para el 2027. Se abren todos juntos a la medianoche.");
       } catch (e) {
         console.error(e);
-        $("error-crear").textContent = "No se pudo crear el buzón. Revisá la conexión y probá de nuevo.";
+        $("error-crear").textContent = "No se pudo crear la mesa de brindis. Revisá la conexión y probá de nuevo.";
       } finally {
         boton.disabled = false;
-        boton.textContent = "Crear mi buzón";
+        boton.textContent = "Crear mi mesa de brindis";
       }
     });
   }
@@ -487,7 +487,7 @@
     }
     ultimaCantidad = copas.length;
     $("mesa-ayuda").textContent = copas.length === 0 ? "" :
-      conMensajes ? "Tocá una copa para leer su brindis." : "Cada copa es un brindis. Se leen a la medianoche.";
+      conMensajes ? "Tocá una copa para leer su brindis." : "Cada copa es un brindis. " + buzon.titular + " lo verá a la medianoche.";
   }
 
   function verCopa(c, conMensajes) {
