@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Brindis · Año Nuevo 2027</title>
-  <meta name="description" content="Armá tu buzón de brindis, compartí el link y leé todos los deseos juntos a la medianoche del 1° de enero." />
+  <meta name="description" content="Armá tu mesa de brindis, compartí el link y leé todos los deseos juntos a la medianoche del 1° de enero." />
   <meta name="theme-color" content="#140f2b" />
   <meta property="og:title" content="Brindis · Año Nuevo 2027" />
   <meta property="og:description" content="Dejá tu deseo para el año que viene. Se leen todos juntos a la medianoche del 1° de enero." />
@@ -22,45 +22,45 @@
       <div class="cartel" aria-label="2027"><span>2027</span></div>
       <p class="de" id="de">Año Nuevo</p>
       <h1 class="titulo"><a href="./" id="link-inicio">Brindis</a></h1>
-      <p class="bajada" id="bajada">Armá tu buzón, compartí el link y que te dejen sus deseos para el año que viene. Nadie los lee hasta la medianoche del 1° de enero, y ahí se abren todos juntos.</p>
+      <p class="bajada" id="bajada">Armá tu mesa de brindis, compartí el link y que te dejen sus deseos para el año que viene. Nadie los lee hasta la medianoche del 1° de enero, y ahí se abren todos juntos.</p>
     </header>
 
     <!-- Aviso de configuración (solo aparece si falta completar config.js) -->
     <section class="aviso" id="aviso-config" hidden>
       <h2>Falta un pasito</h2>
-      <p>Completá <code>config.js</code> con la dirección y la clave pública de tu proyecto de Supabase. Mientras tanto podés ver cómo queda en modo prueba: <a href="?demo=cerrado">buzón cerrado</a> o <a href="?demo=abierto">buzón abierto</a>.</p>
+      <p>Completá <code>config.js</code> con la dirección y la clave pública de tu proyecto de Supabase. Mientras tanto podés ver cómo queda en modo prueba: <a href="?demo=cerrado">mesa cerrada</a> o <a href="?demo=abierto">mesa abierta</a>.</p>
     </section>
 
     <!-- INICIO: crear un buzón -->
     <section class="inicio" id="vista-inicio" hidden>
       <form class="tarjeta" id="form-crear" novalidate>
-        <h2>Armá tu buzón de brindis</h2>
+        <h2>Armá tu mesa de brindis</h2>
         <label for="titular">¿A nombre de quién?</label>
         <input id="titular" type="text" maxlength="60" autocomplete="given-name" required placeholder="Ej.: Ile, La familia Pérez, Las chicas del club" />
         <p class="error" id="error-crear" role="alert"></p>
-        <button class="boton principal" type="submit" id="crear">Crear mi buzón</button>
+        <button class="boton principal" type="submit" id="crear">Crear mi mesa de brindis</button>
       </form>
 
       <div class="tarjeta" id="creado" hidden>
-        <h2>¡Listo tu buzón!</h2>
-        <p class="ayuda">Este es tu link. Compartilo por WhatsApp o donde quieras. Guardalo bien: es la única forma de volver a tu buzón.</p>
+        <h2>¡Tu mesa de brindis está lista!</h2>
+        <p class="ayuda">Este es tu link. Compartilo por WhatsApp o donde quieras. Guardalo bien: es la única forma de volver a tu mesa de brindis.</p>
         <p class="link-caja" id="link-nuevo"></p>
         <div class="acciones">
           <button class="boton principal" type="button" id="compartir-nuevo">Compartir el link</button>
-          <a class="boton secundario" id="ir-nuevo" href="#">Ir a mi buzón</a>
+          <a class="boton secundario" id="ir-nuevo" href="#">Ir a mi mesa de brindis</a>
         </div>
       </div>
 
       <div class="mis-buzones" id="mis-buzones" hidden>
-        <h3>Tus buzones en este celular</h3>
+        <h3>Tus mesas de brindis en este celular</h3>
         <ul id="lista-mis-buzones"></ul>
       </div>
     </section>
 
     <!-- BUZÓN no encontrado -->
     <section class="aviso" id="vista-no-existe" hidden>
-      <h2>No encontramos este buzón</h2>
-      <p>Revisá que el link esté completo. También podés <a href="./">armar tu propio buzón</a>.</p>
+      <h2>No encontramos esta mesa de brindis</h2>
+      <p>Revisá que el link esté completo. También podés <a href="./">armar tu propia mesa de brindis</a>.</p>
     </section>
 
     <!-- BUZÓN antes de la medianoche -->
@@ -96,8 +96,8 @@
 
     <div class="acciones" id="acciones-buzon" hidden>
       <button class="boton principal" id="abrir-form" type="button">Dejar mi brindis</button>
-      <button class="boton secundario" id="compartir" type="button">Compartir este buzón</button>
-      <a class="link-suave" href="./">Armar mi propio buzón</a>
+      <button class="boton secundario" id="compartir" type="button">Compartir esta mesa de brindis</button>
+      <a class="link-suave" href="./">Armar mi propia mesa de brindis</a>
     </div>
 
     <p class="estado" id="estado" role="status" aria-live="polite"></p>
